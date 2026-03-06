@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mento — Find Your Mentor</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0d;
+    --cream: #f7f4ef;
+    --warm: #e8e0d4;
+    --accent: #c17f3a;
+    --accent-light: #e9c99a;
+    --muted: #8a8178;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(247, 244, 239, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--warm);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream) !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--accent) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-light) 0%, transparent 70%);
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent-light);
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 1.8rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.6rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 2.8rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    padding: 0.9rem 2rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    animation: fadeIn 1s 0.6s ease both;
+  }
+
+  .mentor-card {
+    background: var(--white);
+    border: 1px solid var(--warm);
+    border-radius: 4px;
+    padding: 1.4rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+
+  .mentor-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  .mentor-card:nth-child(2) { margin-top: 2rem; }
+  .mentor-card:nth-child(3) { margin-top: -1rem; }
+
+  .mentor-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .mentor-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+
+  .mentor-role {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .mentor-field {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(193, 127, 58, 0.08);
+    padding: 0.3rem 0.6rem;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  /* STATS */
+  .stats {
+    padding: 4rem;
+    background: var(--ink);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent-light);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: rgba(247,244,239,0.5);
+    margin-top: 0.4rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* HOW IT WORKS */
+  .how {
+    padding: 7rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4rem;
+    max-width: 500px;
+    line-height: 1.2;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+
+  .step {
+    position: relative;
+    padding-top: 1rem;
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--warm);
+    line-height: 1;
+    margin-bottom: 1.2rem;
+  }
+
+  .step-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+
+  .step-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* FIELDS */
+  .fields {
+    padding: 5rem 4rem;
+    background: var(--white);
+  }
+
+  .fields-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .fields-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 3rem;
+  }
+
+  .field-pill {
+    background: var(--cream);
+    border: 1px solid var(--warm);
+    padding: 0.6rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+
+  .field-pill:hover, .field-pill.active {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  /* MENTORS */
+  .mentors {
+    padding: 7rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .mentors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .mentor-full-card {
+    background: var(--white);
+    border: 1px solid var(--warm);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .mentor-full-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    border-color: var(--accent-light);
+  }
+
+  .mfc-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+  }
+
+  .mfc-name {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+
+  .mfc-role {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .mfc-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .mfc-field {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(193,127,58,0.08);
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  .mfc-btn {
+    width: 100%;
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    padding: 0.7rem;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mfc-btn:hover { background: var(--ink); color: var(--cream); }
+
+  /* STORY */
+  .story {
+    padding: 7rem 4rem;
+    background: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .story-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    color: var(--cream);
+    line-height: 1.5;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .story-quote strong {
+    font-style: normal;
+    color: var(--accent-light);
+  }
+
+  .story-text {
+    color: rgba(247,244,239,0.6);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .story-text p + p { margin-top: 1.2rem; }
+
+  /* SIGN UP */
+  .signup {
+    padding: 7rem 4rem;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .signup .section-title { margin: 0 auto 1rem; text-align: center; max-width: 100%; }
+
+  .signup-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .signup-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2.5rem;
+    border: 1.5px solid var(--warm);
+    border-radius: 2px;
+    overflow: hidden;
+    width: fit-content;
+    margin: 0 auto 2.5rem;
+  }
+
+  .signup-tab {
+    padding: 0.8rem 2rem;
+    background: transparent;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .signup-tab.active {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: left;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--warm);
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    background: var(--white);
+    color: var(--ink);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1rem;
+    border: none;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .form-submit:hover { background: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  .footer-text {
+    font-size: 0.82rem;
+    color: rgba(247,244,239,0.3);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,14,13,0.7);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--cream);
+    border-radius: 4px;
+    padding: 3rem;
+    max-width: 480px;
+    width: 90%;
+    position: relative;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.4rem;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--muted);
+  }
+
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .modal p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .success-msg .check {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .success-msg h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .success-msg p { color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">men<span>to</span></div>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#mentors">Mentors</a></li>
+    <li><a href="#signup">Find a mentor</a></li>
+    <li><a href="#signup" class="nav-cta">Become a mentor</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Connecting students & mentors</div>
+    <h1 class="hero-title">You don't have to figure it out <em>alone.</em></h1>
+    <p class="hero-sub">Mento connects students with experienced mentors across every field — so the next generation doesn't have to navigate their path without guidance.</p>
+    <div class="hero-actions">
+      <a href="#signup" class="btn-primary">Find your mentor</a>
+      <a href="#signup" class="btn-secondary">Share your experience</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="mentor-card">
+      <div class="mentor-avatar" style="background:#f0e8dc; color:#c17f3a;">A</div>
+      <div class="mentor-name">Dr. Aisha Rahman</div>
+      <div class="mentor-role">Research Scientist, NIH</div>
+      <span class="mentor-field">Public Health</span>
+    </div>
+    <div class="mentor-card">
+      <div class="mentor-avatar" style="background:#dce8f0; color:#3a7fc1;">M</div>
+      <div class="mentor-name">Marcus Chen</div>
+      <div class="mentor-role">Senior Engineer, Google</div>
+      <span class="mentor-field">Software</span>
+    </div>
+    <div class="mentor-card">
+      <div class="mentor-avatar" style="background:#dcf0e4; color:#3ac178;">P</div>
+      <div class="mentor-name">Priya Kapoor</div>
+      <div class="mentor-role">Associate, McKinsey</div>
+      <span class="mentor-field">Consulting</span>
+    </div>
+    <div class="mentor-card">
+      <div class="mentor-avatar" style="background:#f0dce8; color:#c13a7f;">L</div>
+      <div class="mentor-name">Leila Osei</div>
+      <div class="mentor-role">PhD Candidate, MIT</div>
+      <span class="mentor-field">Research</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div>
+    <span class="stat-num">500+</span>
+    <span class="stat-label">Mentors across fields</span>
+  </div>
+  <div>
+    <span class="stat-num">40+</span>
+    <span class="stat-label">Fields represented</span>
+  </div>
+  <div>
+    <span class="stat-num">Free</span>
+    <span class="stat-label">Always, for students</span>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-tag">The process</div>
+  <h2 class="section-title">Simple by design. Meaningful by nature.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Tell us where you are</div>
+      <div class="step-desc">Share your field of interest, where you are in your journey, and what kind of guidance you're looking for.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">We find your match</div>
+      <div class="step-desc">We connect you with a mentor whose experience aligns with your goals — someone who's been where you want to go.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Start the conversation</div>
+      <div class="step-desc">Reach out, ask questions, build a relationship. One conversation can change the direction of everything.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FIELDS -->
+<section class="fields">
+  <div class="fields-inner">
+    <div class="section-tag">Every path welcome</div>
+    <h2 class="section-title">Whatever your field, there's a mentor here.</h2>
+    <div class="fields-grid">
+      <span class="field-pill active">All Fields</span>
+      <span class="field-pill">Medicine & Health</span>
+      <span class="field-pill">Data Science & AI</span>
+      <span class="field-pill">Engineering</span>
+      <span class="field-pill">Law</span>
+      <span class="field-pill">Business & Finance</span>
+      <span class="field-pill">Academia & Research</span>
+      <span class="field-pill">Public Policy</span>
+      <span class="field-pill">Journalism & Media</span>
+      <span class="field-pill">Arts & Design</span>
+      <span class="field-pill">Education</span>
+      <span class="field-pill">Social Work</span>
+      <span class="field-pill">Entrepreneurship</span>
+      <span class="field-pill">Environment & Sustainability</span>
+      <span class="field-pill">International Relations</span>
+      <span class="field-pill">Psychology</span>
+      <span class="field-pill">Nonprofit & NGO</span>
+      <span class="field-pill">Architecture</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENTORS -->
+<section class="mentors" id="mentors">
+  <div class="section-tag">Meet some mentors</div>
+  <h2 class="section-title">People who've been there, ready to help.</h2>
+  <div class="mentors-grid">
+    <div class="mentor-full-card" onclick="openModal('Dr. Aisha Rahman', 'Research Scientist at NIH', 'Public Health · Epidemiology · Global Health')">
+      <div class="mfc-avatar" style="background:#f0e8dc; color:#c17f3a;">A</div>
+      <div class="mfc-name">Dr. Aisha Rahman</div>
+      <div class="mfc-role">Research Scientist, National Institutes of Health</div>
+      <div class="mfc-fields">
+        <span class="mfc-field">Public Health</span>
+        <span class="mfc-field">Research</span>
+      </div>
+      <button class="mfc-btn">Request mentorship</button>
+    </div>
+    <div class="mentor-full-card" onclick="openModal('Marcus Chen', 'Senior Engineer at Google', 'Software Engineering · Career Transitions · Big Tech')">
+      <div class="mfc-avatar" style="background:#dce8f0; color:#3a7fc1;">M</div>
+      <div class="mfc-name">Marcus Chen</div>
+      <div class="mfc-role">Senior Software Engineer, Google</div>
+      <div class="mfc-fields">
+        <span class="mfc-field">Engineering</span>
+        <span class="mfc-field">Tech</span>
+      </div>
+      <button class="mfc-btn">Request mentorship</button>
+    </div>
+    <div class="mentor-full-card" onclick="openModal('Priya Kapoor', 'Associate at McKinsey', 'Management Consulting · Strategy · MBA Applications')">
+      <div class="mfc-avatar" style="background:#dce8f0; color:#3a7fc1;">P</div>
+      <div class="mfc-name">Priya Kapoor</div>
+      <div class="mfc-role">Associate, McKinsey & Company</div>
+      <div class="mfc-fields">
+        <span class="mfc-field">Consulting</span>
+        <span class="mfc-field">Business</span>
+      </div>
+      <button class="mfc-btn">Request mentorship</button>
+    </div>
+    <div class="mentor-full-card" onclick="openModal('James Okafor', 'Policy Analyst at Urban Institute', 'Public Policy · Government · Data Analysis')">
+      <div class="mfc-avatar" style="background:#dcf0e4; color:#3ac178;">J</div>
+      <div class="mfc-name">James Okafor</div>
+      <div class="mfc-role">Policy Analyst, Urban Institute</div>
+      <div class="mfc-fields">
+        <span class="mfc-field">Policy</span>
+        <span class="mfc-field">Research</span>
+      </div>
+      <button class="mfc-btn">Request mentorship</button>
+    </div>
+    <div class="mentor-full-card" onclick="openModal('Leila Osei', 'PhD Candidate at MIT', 'Biomedical Research · PhD Applications · Academia')">
+      <div class="mfc-avatar" style="background:#f0dce8; color:#c13a7f;">L</div>
+      <div class="mfc-name">Leila Osei</div>
+      <div class="mfc-role">PhD Candidate, MIT — Biomedical Engineering</div>
+      <div class="mfc-fields">
+        <span class="mfc-field">Academia</span>
+        <span class="mfc-field">Research</span>
+      </div>
+      <button class="mfc-btn">Request mentorship</button>
+    </div>
+    <div class="mentor-full-card" onclick="openModal('Sara Montoya', 'Immigration Attorney', 'Law · Immigration · First-Gen Students')">
+      <div class="mfc-avatar" style="background:#f0f0dc; color:#c1b83a;">S</div>
+      <div class="mfc-name">Sara Montoya</div>
+      <div class="mfc-role">Immigration Attorney, DC — 8 years experience</div>
+      <div class="mfc-fields">
+        <span class="mfc-field">Law</span>
+        <span class="mfc-field">Immigration</span>
+      </div>
+      <button class="mfc-btn">Request mentorship</button>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="story-quote">
+    "I built this when I was <strong>lost</strong> — navigating a new country, a new career, and a path nobody around me had walked before."
+  </div>
+  <div class="story-text">
+    <p>I didn't have a mentor. I didn't have someone to tell me which opportunities were worth chasing, which doors to knock on, or how to find my footing in a field I was trying to break into alone.</p>
+    <p>The people who get ahead aren't always the most talented. They're often just the ones who had someone in their corner — a professor who made a call, a mentor who shared their story, an advisor who said "here's what I wish I knew."</p>
+    <p>Mento exists because that kind of guidance shouldn't depend on who you already know.</p>
+  </div>
+</section>
+
+<!-- SIGN UP -->
+<section class="signup" id="signup">
+  <div class="section-tag">Get started</div>
+  <h2 class="section-title">Ready to find your direction?</h2>
+  <p class="signup-sub">Whether you're looking for guidance or ready to give back — you're in the right place.</p>
+
+  <div class="signup-tabs">
+    <button class="signup-tab active" onclick="switchTab('student', this)">I'm a student</button>
+    <button class="signup-tab" onclick="switchTab('mentor', this)">I'm a mentor</button>
+  </div>
+
+  <form class="signup-form" id="student-form" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <div class="form-group">
+        <label>First name</label>
+        <input type="text" placeholder="Your first name" required>
+      </div>
+      <div class="form-group">
+        <label>Last name</label>
+        <input type="text" placeholder="Your last name" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="your@email.com" required>
+    </div>
+    <div class="form-group">
+      <label>Field of interest</label>
+      <select required>
+        <option value="" disabled selected>Select your field</option>
+        <option>Medicine & Health</option>
+        <option>Data Science & AI</option>
+        <option>Engineering</option>
+        <option>Law</option>
+        <option>Business & Finance</option>
+        <option>Academia & Research</option>
+        <option>Public Policy</option>
+        <option>Journalism & Media</option>
+        <option>Arts & Design</option>
+        <option>Education</option>
+        <option>Social Work</option>
+        <option>Entrepreneurship</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>What are you looking for?</label>
+      <textarea placeholder="Tell us briefly where you are and what kind of guidance would help most..."></textarea>
+    </div>
+    <button type="submit" class="form-submit">Find my mentor →</button>
+  </form>
+
+  <form class="signup-form" id="mentor-form" style="display:none" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <div class="form-group">
+        <label>First name</label>
+        <input type="text" placeholder="Your first name" required>
+      </div>
+      <div class="form-group">
+        <label>Last name</label>
+        <input type="text" placeholder="Your last name" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="your@email.com" required>
+    </div>
+    <div class="form-group">
+      <label>Current role & organization</label>
+      <input type="text" placeholder="e.g. Research Scientist, NIH" required>
+    </div>
+    <div class="form-group">
+      <label>Field</label>
+      <select required>
+        <option value="" disabled selected>Select your field</option>
+        <option>Medicine & Health</option>
+        <option>Data Science & AI</option>
+        <option>Engineering</option>
+        <option>Law</option>
+        <option>Business & Finance</option>
+        <option>Academia & Research</option>
+        <option>Public Policy</option>
+        <option>Journalism & Media</option>
+        <option>Arts & Design</option>
+        <option>Education</option>
+        <option>Social Work</option>
+        <option>Entrepreneurship</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>What can you offer students?</label>
+      <textarea placeholder="Tell us about your experience and what you'd like to help students with..."></textarea>
+    </div>
+    <button type="submit" class="form-submit">Join as a mentor →</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">men<span>to</span></div>
+  <div class="footer-text">Built by someone who was lost, for everyone who still is.</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">×</button>
+    <div id="modal-content">
+      <h3 id="modal-name"></h3>
+      <p id="modal-role"></p>
+      <div class="form-group" style="margin-bottom:1rem">
+        <label>Your email</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group" style="margin-bottom:1.5rem">
+        <label>Your message</label>
+        <textarea placeholder="Introduce yourself and tell them what you're hoping to learn..."></textarea>
+      </div>
+      <button class="form-submit" style="width:100%" onclick="sendRequest()">Send request →</button>
+    </div>
+    <div class="success-msg" id="success-msg">
+      <div class="check">✓</div>
+      <h3>Request sent!</h3>
+      <p>We'll connect you with your mentor within 48 hours.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Field pills
+  document.querySelectorAll('.field-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.field-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+
+  // Tab switching
+  function switchTab(type, btn) {
+    document.querySelectorAll('.signup-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('student-form').style.display = type === 'student' ? 'flex' : 'none';
+    document.getElementById('mentor-form').style.display = type === 'mentor' ? 'flex' : 'none';
+  }
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Sending...';
+    setTimeout(() => {
+      btn.textContent = '✓ You\'re on the list!';
+      btn.style.background = '#3ac178';
+      e.target.reset();
+      setTimeout(() => {
+        btn.textContent = e.target.id === 'student-form' ? 'Find my mentor →' : 'Join as a mentor →';
+        btn.style.background = '';
+      }, 3000);
+    }, 1200);
+  }
+
+  // Modal
+  function openModal(name, role, fields) {
+    document.getElementById('modal-name').textContent = name;
+    document.getElementById('modal-role').textContent = role + ' · ' + fields;
+    document.getElementById('modal-content').style.display = 'block';
+    document.getElementById('success-msg').style.display = 'none';
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('modal')) {
+      document.getElementById('modal').classList.remove('open');
+    }
+  }
+
+  function sendRequest() {
+    document.getElementById('modal-content').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+    setTimeout(() => document.getElementById('modal').classList.remove('open'), 2500);
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step, .mentor-full-card, .field-pill').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
